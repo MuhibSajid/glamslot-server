@@ -8,6 +8,7 @@ const userSchema = new mongoose.Schema(
     image: String,
     role: { type: String, enum: ["customer", "admin"], default: "customer" },
     isBlocked: { type: Boolean, default: false },
+    phone: String,
   },
   { strict: false, timestamps: false }
 );

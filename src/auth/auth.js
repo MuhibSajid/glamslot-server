@@ -29,6 +29,7 @@ export function getAuth() {
         // input:false => can never be set from a sign-up/update request body
         role: { type: "string", required: false, defaultValue: "customer", input: false },
         isBlocked: { type: "boolean", required: false, defaultValue: false, input: false },
+        phone: { type: "string", required: false, input: false }, // edited only via PATCH /api/users/me
       },
     },
 
