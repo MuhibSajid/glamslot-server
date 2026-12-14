@@ -36,17 +36,31 @@ export function createApp() {
 
   // Stripe webhook needs the RAW body for signature verification -> before express.json()
   app.post("/api/webhooks/stripe", express.raw({ type: "application/json" }), async (req, res, next) => {
-    try { await connectDB(); stripeWebhook(req, res); } catch (e) { next(e); }
+    try {
+      await connectDB();
+      stripeWebhook(req, res);
+    } catch (e) {
+      next(e);
+    }
   });
 
   // Make sure DB is connected for every other request (works on serverless too)
   app.use(async (req, res, next) => {
-    try { await connectDB(); next(); } catch (e) { next(e); }
+    try {
+      await connectDB();
+      next();
+    } catch (e) {
+      next(e);
+    }
   });
 
   // Better Auth handles /api/auth/* itself (must be before express.json())
   app.all("/api/auth/*splat", (req, res, next) => {
-    try { return toNodeHandler(getAuth())(req, res); } catch (e) { next(e); }
+    try {
+      return toNodeHandler(getAuth())(req, res);
+    } catch (e) {
+      next(e);
+    }
   });
 
   app.use(express.json({ limit: "1mb" }));
@@ -63,3 +77,6 @@ export function createApp() {
   app.use(errorHandler);
   return app;
 }
+
+const app = createApp();
+export default app;
